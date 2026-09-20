@@ -93,7 +93,7 @@
       image: /media/team/zehao-xue.card.webp
     - name: Yizao Tang
       role: VCL Physics Group
-      url: https://dblp.org/pid/405/1173
+      url: https://skytang0205.github.io/
       image: /media/team/yizao-tang.card.webp
     - name: Siqi Qiao
       role: Ph.D. Student
@@ -119,6 +119,21 @@
       role: Ph.D. Student
       url: https://vcl.pku.edu.cn/team
       image: /media/team/junyu-wang.card.webp
+    - name: Yuechen Zhu
+      role: Alumni · Undergraduate 2024
+      url: https://zzzyc001.github.io/
+      image: /media/team/yuechen-zhu.card.webp
+      imageSource: https://vcl.pku.edu.cn/alumni/yuechen-zhu.jpg
+    - name: Ruicheng Wang
+      role: Alumni · Undergraduate 2024
+      url: https://wrc042.github.io/
+      image: /media/team/ruicheng-wang.card.webp
+      imageSource: https://vcl.pku.edu.cn/alumni/ruicheng-wang.jpg
+    - name: Zhaofeng Luo
+      role: Alumni · Undergraduate 2025
+      url: https://roushelfy.github.io/
+      image: /media/team/zhaofeng-luo.card.webp
+      imageSource: https://vcl.pku.edu.cn/alumni/zhaofeng-luo.png
 
 - id: undergraduate-students
   title: Undergraduate Students

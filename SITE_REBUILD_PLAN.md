@@ -1,6 +1,6 @@
 # 个人主页：进展与待办
 
-最后更新：2026-09-07
+最后更新：2026-09-20
 
 这份文档只保留会影响后续维护、内容确认和发布的关键信息。历史上的间距、字号和局部样式微调不再逐项记录。
 
@@ -19,7 +19,7 @@
 - News 按年份切换，默认只展示最新年份；每条记录都有说明链接。
 - Funding 展示项目类别、中英文项目题目、负责人角色和时间。
 - Service 采用简洁列表；长期技术程序委员会经历合并展示。
-- People 页面按 VCL Faculty Collaborators、Frequent Collaborators、VCL Physics Group、Undergraduate Students 排列，共 26 人。
+- People 页面按 VCL Faculty Collaborators、Frequent Collaborators、VCL Physics Group、Undergraduate Students 排列，共 29 人；alumni 保留在 VCL Physics Group 中，不单独分组。
 
 ### Publications
 
@@ -36,7 +36,7 @@
 - 页面引用的媒体总量约由 27.7 MB 降至 5.56 MB；生产目录约由 31.25 MB 降至 6.97 MB。
 - 已删除被替换的旧 PNG/JPG/GIF、重复的 PINF 视频及未引用的公开版 `hat.jpg`。
 - 自动校验覆盖 BibTeX 映射、重复条目、媒体路径、作者链接、News 链接、People 分组、元数据、GIF 回归和视频预加载策略。
-- 最近一次验证：Astro 0 errors / 0 warnings，22 篇论文和 26 位 People 均通过内容检查，两个页面均返回 HTTP 200。
+- 最近一次验证：Astro 0 errors / 0 warnings，22 篇论文和 29 位 People 均通过内容检查，两个页面均返回 HTTP 200。
 
 ## 尚未完成
 
