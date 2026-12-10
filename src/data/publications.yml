@@ -1,5 +1,19 @@
 # Optional presentation data keyed to entries in works.bib. Bibliographic facts
 # stay in works.bib; this file holds the information that makes the website rich.
+- bibkey: lens.org/175-267-993-392-992
+  venueShort: NeurIPS 2026
+  selected: true
+  summary: A vision-language model composes editable joint-dynamics profiles from multi-state observations and joint context for simulation and downstream optimization.
+  topics: [Physical Simulation, Articulated Objects, Vision-Language Models]
+  media:
+    type: image
+    src: /media/publications/joda/pipeline.webp
+    alt: JODA pipeline for composable articulated-object joint dynamics
+  links:
+    - label: Project
+      url: https://guesss2022.github.io/JODA/
+    - label: Paper
+      url: https://openreview.net/forum?id=y49DW1RjHQ
 
 - bibkey: lens.org/199-616-567-446-912
   venueShort: SIGGRAPH 2026
@@ -19,21 +33,6 @@
     - label: Dataset
       url: https://huggingface.co/datasets/tnx123/LagrangianSplats-Dataset
 
-- bibkey: lens.org/192-096-884-870-732
-  venueShort: SIGGRAPH 2026
-  topics: [Geometry, Garment Modeling]
-  media:
-    type: image
-    src: /media/publications/lobofit/teaser.webp
-    alt: LoBoFit garments refitted across avatars with different body shapes
-  links:
-    - label: Project
-      url: https://github.com/MengZephyr/LoBoFit
-    - label: Paper
-      url: https://arxiv.org/abs/2605.07450
-    - label: Code
-      url: https://github.com/MengZephyr/LoBoFit
-
 - bibkey: Chen_2026
   venueShort: SIGGRAPH 2026
   selected: true
@@ -50,20 +49,20 @@
     - label: Code
       url: https://github.com/xw-c/TDIB-E
 
-- bibkey: lens.org/175-267-993-392-992
-  venueShort: NeurIPS 2026
-  selected: true
-  summary: A vision-language model composes editable joint-dynamics profiles from multi-state observations and joint context for simulation and downstream optimization.
-  topics: [Physical Simulation, Articulated Objects, Vision-Language Models]
+- bibkey: lens.org/192-096-884-870-732
+  venueShort: SIGGRAPH 2026
+  topics: [Geometry, Garment Modeling]
   media:
     type: image
-    src: /media/publications/joda/pipeline.webp
-    alt: JODA pipeline for composable articulated-object joint dynamics
+    src: /media/publications/lobofit/teaser.webp
+    alt: LoBoFit garments refitted across avatars with different body shapes
   links:
     - label: Project
-      url: https://guesss2022.github.io/JODA/
+      url: https://github.com/MengZephyr/LoBoFit
     - label: Paper
-      url: https://openreview.net/forum?id=y49DW1RjHQ
+      url: https://arxiv.org/abs/2605.07450
+    - label: Code
+      url: https://github.com/MengZephyr/LoBoFit
 
 - bibkey: lens.org/191-564-530-386-642
   preprint: true
