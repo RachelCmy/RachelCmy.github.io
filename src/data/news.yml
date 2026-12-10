@@ -1,4 +1,9 @@
 - date: 2026
+  type: Publication
+  title: JODA appears at NeurIPS 2026 as a poster.
+  detail: Composable, editable joint dynamics for articulated objects from visual observations and joint context.
+  link: https://openreview.net/forum?id=y49DW1RjHQ
+- date: 2026
   type: Service
   title: Serving as Associate Editor for Graphical Models.
   detail: Graphical Models — Elsevier journal on 3D geometric modeling & shape processing; CCF-B.
@@ -12,7 +17,7 @@
   type: Publication
   title: 3 papers appear in the SIGGRAPH 2026
   detail: LagrangianSplats, Robustness Parametric Surface CCD， and LoBoFit explore fluid reconstruction， floating-point-robust CCD, and flexible garment refitting.
-  link: https://s2026.siggraph.org/program/technical-papers/
+  link: https://s2026.conference-schedule.org/presenter/?uid=531973 
 - date: 2026
   type: Publication
   title: FieryGS appears at ICLR 2026.

@@ -51,16 +51,18 @@
       url: https://github.com/xw-c/TDIB-E
 
 - bibkey: lens.org/175-267-993-392-992
-  preprint: true
-  venueShort: arXiv 2026
-  topics: [Physical Simulation, Articulated Objects]
+  venueShort: NeurIPS 2026
+  summary: A vision-language model composes editable joint-dynamics profiles from multi-state observations and joint context for simulation and downstream optimization.
+  topics: [Physical Simulation, Articulated Objects, Vision-Language Models]
   media:
     type: image
     src: /media/publications/joda/pipeline.webp
     alt: JODA pipeline for composable articulated-object joint dynamics
   links:
+    - label: Project
+      url: https://guesss2022.github.io/JODA/
     - label: Paper
-      url: https://arxiv.org/abs/2605.09954
+      url: https://openreview.net/forum?id=y49DW1RjHQ
 
 - bibkey: lens.org/191-564-530-386-642
   preprint: true
