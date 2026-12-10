@@ -52,6 +52,7 @@
 
 - bibkey: lens.org/175-267-993-392-992
   venueShort: NeurIPS 2026
+  selected: true
   summary: A vision-language model composes editable joint-dynamics profiles from multi-state observations and joint context for simulation and downstream optimization.
   topics: [Physical Simulation, Articulated Objects, Vision-Language Models]
   media:
