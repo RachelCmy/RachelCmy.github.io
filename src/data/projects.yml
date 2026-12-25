@@ -1,0 +1,32 @@
+# Featured projects shown in the Projects section.
+# Author homepage links are resolved from authors.yml.
+- title: World Before Pixels
+  subtitle: Agentic Physical Simulation for Text-to-Video Synthesis
+  tag: Featured Project
+  year: 2026
+  authors:
+    - Ziyi Liu
+    - Bingrui Gong
+    - Yizao Tang
+    - Xuxuan He
+    - Jingrui Xing
+    - Baoquan Chen
+    - Xingyu Ni
+    - Mengyu Chu
+  summary: >-
+    An agent constructs and iteratively refines an executable physical world from
+    text, then uses the accepted simulation rollout as geometric control for a
+    pretrained video model without additional training.
+  topics: [Agentic Simulation, Conditional Video Generation, Physical Simulation]
+  media:
+    type: video
+    src: /media/projects/world-before-pixels/teaser.mp4
+    poster: /media/projects/world-before-pixels/teaser.webp
+    alt: Side-by-side comparison of a refined physical simulation and its synthesized video for a basketball bank shot
+  links:
+    - label: Project
+      url: https://generative-physics.github.io/world-before-pixels/
+    - label: Paper
+      url: https://arxiv.org/abs/2612.37228
+    - label: Video
+      url: https://generative-physics.github.io/world-before-pixels/assets/downloads/supplementary_video.mp4

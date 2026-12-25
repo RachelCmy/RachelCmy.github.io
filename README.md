@@ -15,6 +15,7 @@ The site is built with Astro and generated as static HTML for GitHub Pages. Its 
 | Publication title, authors, venue, DOI | `works.bib` |
 | Publication media, summary, tags, links | `src/data/publications.yml` |
 | Author homepage links and aliases | `src/data/authors.yml` |
+| Featured projects | `src/data/projects.yml` |
 | Team groups, roles, links, and portraits | `src/data/team.yml` |
 
 ### Add a publication
@@ -59,6 +60,14 @@ News year buttons are generated automatically from `date`. The latest year is
 selected by default; no navigation configuration is required. Every News item
 must include a relevant `link`, preferably an official event, journal, project,
 or paper page.
+
+### Add a project
+
+Append an item to `src/data/projects.yml` with a `title`, `summary`, `topics`,
+`links`, and optionally `subtitle`, `tag`, `year`, and `media` (image or video
+with a WebP poster). Author names are resolved against `src/data/authors.yml`.
+Place local media under `public/media/projects/` and run `pnpm build` to verify
+the links and assets.
 
 ### Add funding or service
 

@@ -1,3 +1,8 @@
+- date: 2026-12-25
+  type: Publication
+  title: SimDFKs is accepted at ICLR 2027.
+  detail: Divergence-free kernels as spatial representations for 2D and 3D flow simulations.
+  link: https://arxiv.org/abs/2601.17693
 - date: 2026
   type: Publication
   title: JODA appears at NeurIPS 2026 as a poster.

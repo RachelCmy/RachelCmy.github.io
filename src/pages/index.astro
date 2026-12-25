@@ -1,7 +1,8 @@
 ---
+import ProjectCard from "../components/ProjectCard.astro";
 import PublicationCard from "../components/PublicationCard.astro";
 import SiteHeader from "../components/SiteHeader.astro";
-import { loadPublications, loadYaml } from "../lib/content";
+import { loadProjects, loadPublications, loadYaml } from "../lib/content";
 import "../styles/global.css";
 
 type Profile = {
@@ -54,8 +55,10 @@ const profile = loadYaml<Profile>("../data/profile.yml");
 const news = loadYaml<NewsItem[]>("../data/news.yml");
 const fundings = loadYaml<Funding[]>("../data/fundings.yml");
 const service = loadYaml<Service[]>("../data/service.yml");
+const projects = loadProjects();
 const publications = loadPublications();
-const newsYears = [...new Set(news.map((item) => String(item.date)))].sort((a, b) => Number(b) - Number(a));
+const newsYearOf = (item: NewsItem) => String(item.date).slice(0, 4);
+const newsYears = [...new Set(news.map(newsYearOf))].sort((a, b) => Number(b) - Number(a));
 const latestNewsYear = newsYears[0] ?? "";
 const publishedPublications = publications.filter((publication) => !publication.preprint);
 const preprints = publications.filter((publication) => publication.preprint);
@@ -181,13 +184,13 @@ const personSchema = {
                 data-news-year={year}
                 aria-pressed={year === latestNewsYear ? "true" : "false"}
               >
-                {year}<span>{news.filter((item) => String(item.date) === year).length}</span>
+                {year}<span>{news.filter((item) => newsYearOf(item) === year).length}</span>
               </button>
             ))}
           </div>
           <div class="news-list">
             {news.map((item) => (
-              <article class="news-item" data-news-item data-news-year={String(item.date)}>
+              <article class="news-item" data-news-item data-news-year={newsYearOf(item)}>
                 <time>{item.date}</time>
                 <div>
                   <span class="tag">{item.type}</span>
@@ -196,6 +199,19 @@ const personSchema = {
                 </div>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projects" aria-labelledby="projects-title">
+        <div class="shell">
+          <div class="section-heading section-heading--compact">
+            <div>
+              <h2 id="projects-title">Projects</h2>
+            </div>
+          </div>
+          <div class="project-grid">
+            {projects.map((project) => <ProjectCard project={project} />)}
           </div>
         </div>
       </section>

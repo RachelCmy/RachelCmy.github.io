@@ -698,6 +698,128 @@ h1 span {
   text-align: center;
 }
 
+.projects-section {
+  border-top: 1px solid var(--line);
+}
+
+.project-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.project-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.project-media {
+  position: relative;
+  background: #e4dfd7;
+}
+
+.project-media img,
+.project-media video {
+  width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+}
+
+.project-tag {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  padding: 0.3rem 0.65rem;
+  background: color-mix(in srgb, var(--ink) 88%, transparent);
+  color: white;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+
+.project-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(220px, 0.75fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.4rem, 3vw, 2.3rem);
+  border-top: 1px solid var(--line);
+}
+
+.project-eyebrow {
+  margin-bottom: 0.5rem;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.project-copy h3 {
+  margin-bottom: 0.7rem;
+  font: 600 clamp(1.7rem, 2.8vw, 2.4rem)/1.08 var(--serif);
+  letter-spacing: -0.035em;
+}
+
+.project-authors {
+  margin-bottom: 0.9rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+
+.project-authors a {
+  color: inherit;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.16em;
+}
+
+.project-authors a:hover,
+.project-authors a:focus-visible {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
+.project-summary {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.project-aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-left: clamp(1.2rem, 2.5vw, 2rem);
+  border-left: 1px solid var(--line);
+}
+
+.project-aside .topic-list {
+  margin-bottom: 0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.1rem;
+}
+
+.project-links a {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.project-links a:hover,
+.project-links a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+
 .funding-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1119,6 +1241,17 @@ h1 span {
     aspect-ratio: 16 / 9;
     min-height: 0;
   }
+
+  .project-body {
+    grid-template-columns: 1fr;
+  }
+
+  .project-aside {
+    padding-left: 0;
+    padding-top: 1.2rem;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
 }
 
 @media (max-width: 600px) {
@@ -1190,6 +1323,10 @@ h1 span {
   }
 
   .publication-copy {
+    padding: 1.25rem;
+  }
+
+  .project-body {
     padding: 1.25rem;
   }
 

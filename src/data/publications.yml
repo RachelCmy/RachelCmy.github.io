@@ -76,17 +76,22 @@
     - label: Paper
       url: https://arxiv.org/abs/2603.14982
 
-- bibkey: lens.org/079-610-126-905-45X
-  preprint: true
-  venueShort: arXiv 2026
-  topics: [Physical Simulation, Fluids]
+- bibkey: xing2027simdfks
+  venueShort: ICLR 2027
+  selected: true
+  summary: >-
+    Evolves continuous, divergence-free kernel representations under PDE
+    optimization for 2D and 3D fluid simulation and sparse-observation recovery.
+  topics: [Physical Simulation, Fluids, Kernel Representations]
   media:
     type: image
-    src: /media/publications/ddfks/teaser.png
-    alt: Dynamic divergence-free kernel fluid simulation visualization
+    src: /media/publications/simdfks/teaser.webp
+    alt: SimDFKs teaser with vortex-ring leapfrogging, smoke, and fluid simulation examples
   links:
+    - label: Project
+      url: https://xjr01.github.io/SimDFKs/
     - label: Paper
-      url: https://arxiv.org/abs/2601.17693
+      url: https://arxiv.org/pdf/2601.17693
 
 - bibkey: shen2026fierygs
   venueShort: ICLR 2026

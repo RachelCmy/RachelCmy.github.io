@@ -69,11 +69,29 @@ const html = readFileSync(outputPath, "utf8");
 const renderedCards = [...html.matchAll(/<article[^>]*data-publication/g)].length;
 if (renderedCards !== bibKeys.length) fail(`Rendered ${renderedCards} publication cards for ${bibKeys.length} BibTeX entries.`);
 
-for (const anchor of ["about", "news", "publications", "preprints", "funding", "service", "contact"]) {
+for (const anchor of ["about", "news", "projects", "publications", "preprints", "funding", "service", "contact"]) {
   if (!html.includes(`id="${anchor}"`)) fail(`Missing required section: ${anchor}`);
 }
 
-const newsYears = [...new Set(news.map((item) => String(item.date)))];
+const projects = parseYaml(readFileSync(resolve(root, "src/data/projects.yml"), "utf8"));
+if (projects.length === 0) fail("No projects configured in src/data/projects.yml.");
+for (const project of projects) {
+  if (!project.title?.trim()) fail("Missing title for a Project entry.");
+  for (const mediaPath of [project.media?.src, project.media?.poster].filter(Boolean)) {
+    if (!mediaPath.startsWith("/")) fail(`Project media path must start with /: ${mediaPath}`);
+    if (!existsSync(resolve(root, "public", mediaPath.slice(1)))) fail(`Missing Project media for ${project.title}: ${mediaPath}`);
+  }
+  for (const link of project.links ?? []) {
+    try {
+      new URL(link.url);
+    } catch {
+      fail(`Invalid ${link.label} URL for ${project.title}: ${link.url}`);
+    }
+  }
+  if (!html.includes(project.title)) fail(`Project is not rendered: ${project.title}`);
+}
+
+const newsYears = [...new Set(news.map((item) => String(item.date).slice(0, 4)))];
 for (const item of news) {
   if (!item.link) fail(`Missing link for News item: ${item.title}`);
   try {

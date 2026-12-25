@@ -2,6 +2,7 @@ node_modules/
 dist/
 .astro/
 .pnpm-store/
+.workbuddy/
 
 .DS_Store
 Thumbs.db

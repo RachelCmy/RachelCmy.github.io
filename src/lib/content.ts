@@ -31,6 +31,18 @@ export type Author = {
   url?: string;
 };
 
+export type Project = {
+  title: string;
+  subtitle?: string;
+  tag?: string;
+  year?: number | string;
+  authors: Author[];
+  summary: string;
+  topics: string[];
+  media?: Media;
+  links: Link[];
+};
+
 type AuthorProfile = Author & {
   aliases?: string[];
 };
@@ -303,16 +315,31 @@ function mergeLinks(record: BibRecord, enhancement?: PublicationEnhancement): Li
   return links;
 }
 
+function loadAuthorUrls(): Map<string, string> {
+  const profiles = loadYaml<AuthorProfile[]>("../data/authors.yml");
+  const urls = new Map<string, string>();
+  for (const profile of profiles) {
+    for (const name of [profile.name, ...(profile.aliases ?? [])]) urls.set(name, profile.url ?? "");
+  }
+  return urls;
+}
+
+export function loadProjects(): Project[] {
+  type RawProject = Omit<Project, "authors"> & { authors: string[] };
+  const projects = loadYaml<RawProject[]>("../data/projects.yml");
+  const authorUrls = loadAuthorUrls();
+  return projects.map((project) => ({
+    ...project,
+    authors: project.authors.map((name) => ({ name, url: authorUrls.get(name) || undefined })),
+  }));
+}
+
 export function loadPublications(): Publication[] {
   const bibtex = readFileSync(resolve(process.cwd(), "works.bib"), "utf8");
   const records = parseBibtex(bibtex);
   const enhancements = loadYaml<PublicationEnhancement[]>("../data/publications.yml");
   const enhancementsByKey = new Map(enhancements.map((item) => [item.bibkey, item]));
-  const authorProfiles = loadYaml<AuthorProfile[]>("../data/authors.yml");
-  const authorUrls = new Map<string, string>();
-  for (const profile of authorProfiles) {
-    for (const name of [profile.name, ...(profile.aliases ?? [])]) authorUrls.set(name, profile.url ?? "");
-  }
+  const authorUrls = loadAuthorUrls();
 
   return records
     .map((record) => {

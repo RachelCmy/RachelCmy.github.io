@@ -1,0 +1,67 @@
+---
+import type { Project } from "../lib/content";
+
+type Props = {
+  project: Project;
+};
+
+const { project } = Astro.props;
+---
+
+<article class="project-card">
+  {project.media && (
+    <div class="project-media">
+      {project.media.type === "video" ? (
+        <video
+          muted
+          loop
+          playsinline
+          preload="none"
+          poster={project.media.poster}
+          aria-label={project.media.alt}
+          data-preview-video
+        >
+          <source src={project.media.src} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={project.media.src} alt={project.media.alt} loading="lazy" decoding="async" />
+      )}
+      {project.tag && <span class="project-tag">{project.tag}</span>}
+    </div>
+  )}
+  <div class="project-body">
+    <div class="project-copy">
+      <p class="project-eyebrow">{project.subtitle ?? project.year}</p>
+      <h3>{project.title}</h3>
+      <p class="project-authors">
+        {project.authors.map((author, index) => (
+          <>
+            {index > 0 && ", "}
+            {author.name === "Mengyu Chu" || author.name === "M. Chu" ? (
+              <strong>
+                {author.url ? <a href={author.url} target="_blank" rel="noreferrer">{author.name}</a> : author.name}
+              </strong>
+            ) : author.url ? (
+              <a href={author.url} target="_blank" rel="noreferrer">{author.name}</a>
+            ) : author.name}
+          </>
+        ))}
+      </p>
+      {project.summary && <p class="project-summary">{project.summary}</p>}
+    </div>
+    <div class="project-aside">
+      {project.topics.length > 0 && (
+        <ul class="topic-list" aria-label="Project topics">
+          {project.topics.map((topic) => <li>{topic}</li>)}
+        </ul>
+      )}
+      {project.links.length > 0 && (
+        <div class="project-links">
+          {project.links.map((link) => (
+            <a href={link.url} target="_blank" rel="noreferrer">{link.label}<span aria-hidden="true"> ↗</span></a>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</article>
